@@ -21,7 +21,7 @@ O build estático é gerado em `dist/` e pode ser publicado na Vercel como um pr
 ## Telas
 
 - Login e painel do aluno
-- Fases, níveis e treino personalizado
+- Fases, níveis e treino personalizado com sequência temporizada, resposta e pontuação
 - Ranking, mensagens, configurações e perfil
 - Início e formulários da área administrativa
 

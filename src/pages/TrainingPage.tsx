@@ -1,9 +1,6 @@
 import { useState } from 'react'
 import { Panel, SectionTitle } from '../components/Panel'
-
-type TrainingPageProps = {
-  notify: (message: string) => void
-}
+import { SorobanExecution } from '../components/SorobanExecution'
 
 type StepperProps = {
   label: string
@@ -31,32 +28,42 @@ function Stepper({ label, value, min, max, step, suffix = '', onChange }: Steppe
   )
 }
 
-export function TrainingPage({ notify }: TrainingPageProps) {
+export function TrainingPage() {
   const [digits, setDigits] = useState(1)
   const [parcels, setParcels] = useState(4)
   const [seconds, setSeconds] = useState(8)
   const [repetitions, setRepetitions] = useState(5)
-  const [challenge, setChallenge] = useState(false)
+  const [execution, setExecution] = useState(false)
+  const [continuous, setContinuous] = useState(false)
+
+  const startChallenge = (isContinuous: boolean) => {
+    setContinuous(isContinuous)
+    setExecution(true)
+  }
 
   return (
-    <Panel className="training-panel">
-      <SectionTitle>Treino Personalizado</SectionTitle>
-      <div className="training-controls">
-        <Stepper label="Dígitos" value={digits} min={1} max={6} onChange={setDigits} />
-        <Stepper label="Parcelas" value={parcels} min={2} max={20} onChange={setParcels} />
-        <Stepper label="Segundos" value={seconds} min={1} max={30} step={0.5} suffix=".0" onChange={setSeconds} />
-        <button className="primary-button challenge-button" onClick={() => setChallenge(!challenge)}>{challenge ? 'Parar desafio' : '▶ Começar desafio'}</button>
-        <Stepper label="Repetições" value={repetitions} min={1} max={20} onChange={setRepetitions} />
-        <button className="primary-button challenge-button" onClick={() => { setChallenge(true); notify('Desafio contínuo iniciado.') }}>◎ Desafio contínuo</button>
-        {challenge && (
-          <div className="challenge-card">
-            <strong>Desafio de demonstração</strong>
-            <span>{Array.from({ length: parcels }, (_, index) => ((index + 2) * 3) % 10).join('  +  ')}</span>
-            <label>Seu resultado<input inputMode="numeric" placeholder="Digite o resultado" /></label>
-            <button className="primary-button" onClick={() => { setChallenge(false); notify('Resposta registrada. Bom treino!') }}>Conferir resposta</button>
-          </div>
-        )}
-      </div>
-    </Panel>
+    <>
+      <Panel className="training-panel">
+        <SectionTitle>Treino Personalizado</SectionTitle>
+        <div className="training-controls">
+          <Stepper label="Dígitos" value={digits} min={1} max={6} onChange={setDigits} />
+          <Stepper label="Parcelas" value={parcels} min={2} max={20} onChange={setParcels} />
+          <Stepper label="Segundos" value={seconds} min={1} max={30} step={0.5} suffix=".0" onChange={setSeconds} />
+          <button className="primary-button challenge-button" onClick={() => startChallenge(false)}>▶ Começar desafio</button>
+          <Stepper label="Repetições" value={repetitions} min={1} max={20} onChange={setRepetitions} />
+          <button className="primary-button challenge-button" onClick={() => startChallenge(true)}>◎ Desafio contínuo</button>
+        </div>
+      </Panel>
+      {execution && (
+        <SorobanExecution
+          digits={digits}
+          parcels={parcels}
+          seconds={seconds}
+          repetitions={repetitions}
+          continuous={continuous}
+          onClose={() => setExecution(false)}
+        />
+      )}
+    </>
   )
 }

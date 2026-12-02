@@ -68,7 +68,7 @@ function App() {
       {screen === 'profile' && <ProfilePage onSave={() => notify('Dados salvos com sucesso.')} />}
       {screen === 'phases' && <PhasesPage navigate={navigate} />}
       {screen === 'levels' && <LevelsPage navigate={navigate} />}
-      {screen === 'training' && <TrainingPage notify={notify} />}
+      {screen === 'training' && <TrainingPage />}
       {screen === 'admin' && <AdminHomePage navigate={navigate} />}
       {screen === 'admin-students' && <AdminStudentsPage notify={notify} />}
       {screen === 'admin-register' && <AdminRegisterPage notify={notify} />}
